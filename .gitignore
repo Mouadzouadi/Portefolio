@@ -1,3 +1,5 @@
 # Secrets locaux de l'agent vocal — ne pas versionner
 api/config.php
 __pycache__/
+# Videos produites (skill video-zm) : lourdes, gardees sur le PC
+videos/

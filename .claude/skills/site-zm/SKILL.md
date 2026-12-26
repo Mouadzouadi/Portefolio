@@ -1,0 +1,37 @@
+---
+name: site-zm
+description: Modifier, vérifier ou mettre en ligne le site zmsolutions.fr (textes, prix, pages, design, démos, favicon). À utiliser dès qu'on parle du site, d'une page, d'un tarif affiché ou d'une mise en ligne.
+---
+
+# Modifier zmsolutions.fr
+
+Répondre en français simple. Site statique (HTML, CSS, JS) hébergé chez Infomaniak (Apache + PHP). Structure détaillée : `README.md`.
+**Ce dépôt est public** : jamais de clé, de nom de prospect, de prix plancher ni de note interne ici.
+
+## Où modifier
+| Quoi | Fichier |
+|---|---|
+| Accueil, tarifs, FAQ, données Google | `index.html` (un prix ou une réponse de FAQ apparaît aussi dans le JSON-LD en haut du fichier) |
+| Pages services et mentions légales | `pages/<adresse>.html` ; jamais `<adresse>/index.html`, qui est généré |
+| En-tête, pied, menu des pages services | `tools/pages.py` (l'accueil a les siens dans `index.html`) |
+| Couleurs, polices | `styles/base/tokens.css` ; sections dans `styles/sections/` |
+| Démo vocale | `api/use-cases.php` (rôles) et `scripts/demo-config.js` (boutons), mêmes clés |
+
+## Étapes
+1. `git status` et `git pull` : partir de la dernière version de la branche en ligne (`feature/demos-whatsapp`, valeur par défaut de `tools/deploy-infomaniak.sh`).
+2. Modifier. Pour un prix, `grep` l'ancien montant partout : accueil, JSON-LD, pages services, FAQ.
+3. `python3 tools/build.py` (Windows : `python`). Obligatoire après chaque modification.
+4. Vérifier dans un navigateur, sur ordinateur et en 390 px de large : pas d'erreur console, pas de débordement. Local : `python3 -m http.server 5500`.
+5. Montrer le résultat à Mouad, puis commit et push après son accord.
+6. Mise en ligne : **Mouad la lance lui-même** dans la console SSH du site (pas celle de n8n) :
+   `bash ~/deploy-site.sh ~/sites/zmsolutions.fr`
+7. Après son feu vert, comparer le site en ligne au dépôt et tester la page modifiée.
+
+Retour arrière : `rsync -a "$(ls -d ~/zm-site-backups/* | tail -1)/" ~/sites/zmsolutions.fr/`
+
+## Règles
+- Images : 30 jours de cache. Image remplacée = nouveau nom ou `?v=` augmenté dans `index.html` **et** `tools/pages.py`.
+- `api/config.php` (clé Retell) reste sur le serveur : ne pas le lire, l'afficher ni le commiter.
+- N'annoncer que ce qui existe. La connexion aux caisses se fait au cas par cas (« quand elle le permet »).
+- Contact : contact@zmsolutions.fr, 07 71 03 23 75. Intervention partout en France, basé à Blois.
+- Style : bleu nuit, ivoire, or ; sobre ; phrases courtes, sans jargon.

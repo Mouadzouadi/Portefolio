@@ -37,7 +37,7 @@ mkdir -p "$BACKUP"
 cp -a "$DEST"/. "$BACKUP"/
 echo "Sauvegarde de l'ancien site : $BACKUP"
 
-EXCLUDES=(--exclude .git --exclude pages --exclude tools --exclude README.md --exclude .gitignore --exclude api/config.php)
+EXCLUDES=(--exclude .git --exclude .claude --exclude videos --exclude pages --exclude tools --exclude README.md --exclude .gitignore --exclude api/config.php)
 # Copie sans suppression : les fichiers propres a l'hebergement (.well-known, .user.ini...) ne sont jamais touches.
 if command -v rsync >/dev/null 2>&1; then
   rsync -a "${EXCLUDES[@]}" "$SRC"/ "$DEST"/

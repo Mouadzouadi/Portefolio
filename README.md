@@ -9,7 +9,7 @@ l'agent vocal Retell (via `api/retell-web-call.php`) et la commande WhatsApp (nu
 index.html                    page d'accueil (démos vocale, WhatsApp, boutique ; tarifs ; FAQ ; contact)
 agent-vocal-ia-restaurant/    pages dédiées au référencement, GÉNÉRÉES depuis pages/ (ne pas modifier à la main)
 commande-whatsapp-restaurant/
-creation-site-web-blois/
+creation-site-web/
 mentions-legales/
 404.html                      page d'erreur (générée)
 pages/*.html                  sources des pages dédiées : bloc <!--meta {...}--> + contenu
@@ -37,7 +37,7 @@ fonts/                        polices hébergées (Inter, Playfair Display)
 
 ## Mettre en ligne (Infomaniak)
 
-1. Envoyer tout le dépôt à la racine du site, **sauf** `.git/`, `pages/`, `tools/` : `bash ~/deploy-site.sh ~/sites/zmsolutions.fr`
+1. Envoyer tout le dépôt à la racine du site, **sauf** `.git/`, `pages/`, `tools/`, `.claude/` : `bash ~/deploy-site.sh ~/sites/zmsolutions.fr`
    (script `tools/deploy-infomaniak.sh`).
    Les fichiers `.htaccess` (racine et `api/`) doivent être envoyés : ils activent la compression, le cache, la page 404
    et protègent la configuration.
@@ -46,7 +46,7 @@ fonts/                        polices hébergées (Inter, Playfair Display)
 3. Vérifier : https://zmsolutions.fr/sitemap.xml s'affiche, https://zmsolutions.fr/api/config.php renvoie une erreur 403,
    et la démo vocale démarre un appel.
 4. Référencement : déclarer `https://zmsolutions.fr/sitemap.xml` dans Google Search Console, et tenir à jour la fiche
-   Google Business Profile (adresse à Blois, catégorie, lien vers le site) : c'est elle qui fait apparaître le site
+   Google Business Profile (rattachée à Blois, adresse masquée, zones desservies, lien vers le site) : c'est elle qui fait apparaître le site
    dans les recherches locales.
 
 ## Démo WhatsApp
@@ -54,3 +54,8 @@ fonts/                        polices hébergées (Inter, Playfair Display)
 Le bouton et le QR code ouvrent la conversation avec le numéro de démo (+33 9 39 24 73 13), branché sur le bot n8n
 hébergé (n8n.zmsolutions.fr). `api/whatsapp-offline.php` est la réponse de secours à déclarer comme « Fallback URL »
 chez Twilio si le bot ne répond pas.
+
+## Skills Claude
+
+`.claude/skills/` : `site-zm` (modifier et mettre en ligne), `seo-zm` (fiche Google, Search Console, liens), `video-zm` (vidéos courtes).
+Ouvrir ce dossier dans Claude Code pour les avoir. Dépôt public : rien de confidentiel dedans.
