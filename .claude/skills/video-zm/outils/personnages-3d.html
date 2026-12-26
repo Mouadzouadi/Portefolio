@@ -3,7 +3,7 @@
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","a/":"./node_modules/three/examples/jsm/"}}</script>
 <script type=module>
 import * as T from 'three';import {RoundedBoxGeometry as RB} from 'a/geometries/RoundedBoxGeometry.js';import {RoomEnvironment} from 'a/environments/RoomEnvironment.js';
-const STYLE='bonhomme', jouet=STYLE=='jouet';
+const STYLE='jouet', jouet=STYLE=='jouet';
 const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setSize(1080,1920);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;document.body.prepend(R.domElement);
 const S=new T.Scene;S.background=new T.Color('#e9b872');S.environment=new T.PMREMGenerator(R).fromScene(new RoomEnvironment,.04).texture;S.environmentIntensity=.45;
 const C=new T.PerspectiveCamera(34,1080/1920,.1,50);C.position.set(.35,2.3,11.6);C.lookAt(-.3,1.85,0);
@@ -28,7 +28,8 @@ function perso(x,z,ry,{habit,toque,chev,face,bras,s=1}){const g=new T.Group;g.po
  if(jouet){for(const k of[-1,1])add(new T.SphereGeometry(.1),peau,k*.47,-.02,0,t);add(new T.SphereGeometry(.075),'#e29a70',0,-.05,.45,t)}
  const oe=(k)=>{if(jouet||face=='panique'){add(new T.SphereGeometry(jouet?.115:.11,24,16),M('#ffffff',.25),k*.165,.07,.37,t).scale.z=.55;add(new T.SphereGeometry(.05,16,12),M('#101018',.2),k*.155,.07,.44,t).scale.z=.5}else add(new T.SphereGeometry(.052,16,12),'#101018',k*.15,.06,.42,t).scale.set(.8,1.2,.5);
   const s=add(new T.CapsuleGeometry(.021,.14,4,8),'#2a1612',k*.17,face=='panique'?.27:.2,.4,t);s.rotation.z=Math.PI/2+k*(face=='panique'?-.35:.45)};oe(-1);oe(1);
- if(face=='panique'){const b=add(new T.SphereGeometry(.085,20,16),'#4a1512',0,-.21,.385,t);b.scale.set(1.15,1,.45)}else{const b=add(new T.TorusGeometry(.085,.018,10,20,Math.PI),'#2a1612',0,-.25,.395,t)}
+ if(face=='panique'){g.userData.repos=null}else{g.userData.repos=add(new T.TorusGeometry(.085,.018,10,20,Math.PI),'#2a1612',0,-.25,.395,t)}
+ const bo_=g.userData.bouche=add(new T.SphereGeometry(.085,20,16),'#4a1512',0,-.225,.385,t);bo_.scale.set(1.15,1,.45);
  if(toque){add(new T.CylinderGeometry(.36,.35,.28,40),M('#ffffff',.85),0,.5,0,t);for(let i=0;i<6;i++)add(new T.SphereGeometry(.21,24,18),M('#ffffff',.85),Math.cos(i*1.047)*.24,.72,Math.sin(i*1.047)*.24,t);add(new T.SphereGeometry(.27,24,18),M('#ffffff',.85),0,.8,0,t)}
  if(chev){const h=add(new T.SphereGeometry(.49,40,24,0,6.3,0,1.35),chev,0,.03,-.04,t);h.rotation.x=-.35}
  bras.forEach(b=>{tube(b,ep,jouet?habit:mem,g);add(new T.SphereGeometry(jouet?.125:.095,20,16),jouet?peau:'#ffffff',...b.at(-1),g)});return g}
@@ -39,12 +40,15 @@ const client=perso(.95,1.2,-.5,{habit:'#3f6fae',chev:'#5b3620',face:'fache',s:.9
 // telephone
 const ph=new T.Group;ph.position.set(-.02,1.5,.95);ph.rotation.set(-.1,-.1,-.2);S.add(ph);bo(.34,.64,.07,'#0c1320',0,0,0,ph,.05);add(new T.PlaneGeometry(.28,.54),new T.MeshBasicMaterial({color:'#35c26b'}),0,0,.04,ph);const cb=add(new T.TorusGeometry(.08,.028,10,20,Math.PI),new T.MeshBasicMaterial({color:'#ffffff'}),0,-.02,.05,ph);
 for(const k of[-1,1])for(const r of[.42,.56]){const w=add(new T.TorusGeometry(r,.02,8,20,.8),new T.MeshBasicMaterial({color:'#ffffff'}),-.02,1.5,.95);w.rotation.z=k>0?-.6:Math.PI-.2;w.castShadow=false}
-// Animation : tout depend de t (secondes). Ici : telephone qui vibre, tetes qui bougent.
+// Bouche : ouverture de 0 a 1, donnee par bouche(qui, t) (fichier cree par outils/voix.js, a charger dans la page).
+const parle = (p, qui, t) => { const o = window.bouche ? window.bouche(qui, t) : 0, { bouche: b, repos } = p.userData; const ouvre = o > .08; if (repos) repos.visible = !ouvre; b.visible = ouvre || !repos; b.scale.set(1.15 - o * .15, ouvre ? .3 + o * 1.1 : .35, .45); return o; };
+// Animation : tout depend de t (secondes). Ici : telephone qui vibre, tetes qui bougent, bouches qui parlent.
 window.DUREE = 3;
 window.dessiner = t => {
   ph.rotation.z = -.2 + (t % 1 < .6 ? Math.sin(t * 70) * .1 : 0);
-  cuisinier.userData.tete.rotation.set(0, Math.sin(t * 5) * .3, Math.sin(t * 7) * .05);
-  client.userData.tete.rotation.set(Math.sin(t * 3) * .05, 0, Math.sin(t * 4) * .06);
+  const a = parle(cuisinier, 'cuisinier', t), c = parle(client, 'client', t);
+  cuisinier.userData.tete.rotation.set(-a * .08, Math.sin(t * 2.6) * .3, Math.sin(t * 5) * .05);
+  client.userData.tete.rotation.set(c * .1 + Math.sin(t * 3) * .03, 0, Math.sin(t * 4) * .05);
   R.render(S, C);
 };
 dessiner(0);

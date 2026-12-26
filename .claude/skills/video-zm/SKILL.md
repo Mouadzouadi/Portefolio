@@ -45,7 +45,7 @@ Partir des vraies questions des clients et des démos, puis chercher sur le web 
 Exemple restaurant : coup de feu, bras tendus, téléphone qui sonne → silence → les clients commandent sur WhatsApp → la commande arrive en cuisine → « Vos clients commandent. Vous cuisinez. »
 
 ## Style : personnages animés, pas de réalisme
-Mouad veut des **bonshommes** (stickman) ou des **personnages 3D**. Tout est dessiné en code : pas de clip IA à payer.
+**Choix de Mouad (26/12/2026) : style 4, avec des voix dans chaque vidéo.** Ne plus poser la question. Tout est dessiné en code : pas de clip IA à payer.
 
 | N° | Style | Modèle |
 |---|---|---|
@@ -54,7 +54,7 @@ Mouad veut des **bonshommes** (stickman) ou des **personnages 3D**. Tout est des
 | 3 | 3D, tête blanche et membres fins | `outils/personnages-3d.html`, `STYLE='bonhomme'` |
 | 4 | 3D rond, façon jouet | `outils/personnages-3d.html`, `STYLE='jouet'` |
 
-Style choisi : le lire dans `videos/journal.md` ; s'il manque, montrer les 4 et demander. Ensuite, le garder pour toute la série : même cuisinier, même décor, on doit reconnaître ZM Solutions.
+Garder le style 4 pour toute la série : même cuisinier, même décor, on doit reconnaître ZM Solutions.
 - Les modèles sont un point de départ : une scène de restaurant et 3 s d'animation. Pour une vraie vidéo, il faut plusieurs plans, des gestes et des expressions qui changent, un changement d'image toutes les 2 à 4 s.
 - Personnages et histoires **à nous**. Ne pas copier ceux d'une chaîne existante.
 - La solution se montre avec le **vrai écran** (conversation WhatsApp, démo), posé dans la scène. Numéros et noms fictifs.
@@ -70,22 +70,32 @@ node .claude/skills/video-zm/outils/rendu.js videos/restaurant.html videos/resta
 ```
 Il faut Node, Playwright (`npm i -g playwright && npx playwright install chromium`) et ffmpeg. Le dossier `videos/` n'est pas envoyé sur GitHub.
 
-## Voix
-Au choix de Mouad, à la première vidéo : sa propre voix (téléphone, gratuit, la plus crédible), une voix de synthèse française par fal, ou sans voix avec sous-titres et musique.
+## Voix (obligatoires)
+Les personnages parlent, une voix off fait la bascule et la fin (« Ça vous intéresse ? Contactez-moi. »). Une voix différente par personnage, **toujours la même** d'une vidéo à l'autre : noter les identifiants choisis dans `videos/journal.md`.
+- **Voix conseillées** : ElevenLabs v3 par le connecteur fal (`fal-ai/elevenlabs/tts/eleven-v3`), 0,10 $ pour 1 000 caractères relevé en décembre 2026, soit quelques centimes par vidéo. Accepte des indications de jeu entre crochets (`[excited]`, `[sad]`). La première fois : faire écouter 2 ou 3 voix par rôle à Mouad, puis ne plus demander.
+- **Voix off de Mouad** : possible aussi, enregistrée au téléphone, si Mouad le propose.
+- Répliques courtes : 3 à 9 mots, langage parlé, 50 mots au total pour 20 s. Lire à voix haute dans sa tête. Écrire les nombres en lettres si la voix les prononce mal.
+- Ne jamais imiter la voix d'une personne réelle.
+
+```bash
+# videos/01.json : [{ "qui": "cuisinier", "de": 0.3, "fichier": "01-a.mp3", "texte": "Allô ? Oui, deux tacos…" }, ...]
+node .claude/skills/video-zm/outils/voix.js videos/01.json     # crée 01-voix.wav, 01.srt et 01-bouches.js
+```
+Faire les voix **avant** l'animation : leurs durées fixent les plans. Charger `<script src="01-bouches.js"></script>` dans la page avant le script 3D : `parle(cuisinier, 'cuisinier', t)` ouvre la bouche en rythme. Cadrer de près celui qui parle.
+Le `.srt` couvre aussi l'écran de fin : retirer la dernière réplique, déjà écrite à l'écran.
 
 ## Clips IA (facultatif, connecteur fal)
 Seulement si Mouad en demande. Par défaut : animation en code.
 1. Prix et options du modèle (`get_pricing`, `get_model_schema`), car ils changent souvent.
 2. Une **image clé** par scène d'abord, peu chère. La regarder : mains, visages, texte parasite, même cuisine d'un plan à l'autre.
 3. Animer seulement les bonnes images. Départ conseillé : Veo 3.1 Lite, 9:16, 1080p, sans son, 4 s. Relevé en décembre 2026 : 0,05 $ par seconde sans son, 0,08 $ avec. Modèle plus cher seulement pour le plan d'accroche, si le résultat déçoit.
-4. Voix française par fal si la vidéo en a besoin. Ne jamais imiter la voix d'une personne réelle.
-5. Regarder chaque clip (images extraites) avant de l'utiliser. 2 essais par plan au maximum, puis changer d'idée de plan.
+4. Regarder chaque clip (images extraites) avant de l'utiliser. 2 essais par plan au maximum, puis changer d'idée de plan.
 
 ## Assembler
 ```bash
 cp .claude/skills/video-zm/outils/fin.html videos/fin.html
 node .claude/skills/video-zm/outils/rendu.js videos/fin.html videos/fin.mp4
-node .claude/skills/video-zm/outils/assembler.js videos/restaurant-01.mp4 videos/clip1.mp4@0-3 videos/ecran.mp4 videos/fin.mp4 --voix videos/voix.mp3 --musique videos/fond.mp3 --sous-titres videos/restaurant-01.srt
+node .claude/skills/video-zm/outils/assembler.js videos/01-final.mp4 videos/01.mp4 videos/fin.mp4 --voix videos/01-voix.wav --musique videos/fond.mp3 --sous-titres videos/01.srt
 ```
 Contrôler avant de montrer : extraire une image toutes les 2 s et les regarder, lire chaque texte, vérifier la durée, le son et les zones cachées par les boutons.
 
