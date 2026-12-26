@@ -37,7 +37,7 @@
   <!-- Polices hebergees sur le site (styles/base/fonts.css) : prechargees, elles s'affichent sans attendre le CSS. -->
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/styles/site.css?v=76b6db602f" />
+  <link rel="stylesheet" href="/styles/site.css?v=0784201048" />
 
   <!-- ===== Données structurées : entreprise locale (Google) ===== -->
   <script type="application/ld+json">
@@ -103,7 +103,7 @@
         "name": "Combien coûte un projet ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Ça dépend du projet : site, application, agent vocal, commande WhatsApp, automatisation, connexion à votre caisse… À titre indicatif, un site vitrine démarre autour de quelques centaines d'euros ; un projet plus complet coûte plus selon les fonctionnalités. Vous choisissez d'acheter (un paiement de départ + petit hébergement mensuel) ou de louer (une seule mensualité tout compris). Le devis chiffré est gratuit : je vous donne un prix précis après notre premier échange."
+          "text": "Chaque service a son prix : commande WhatsApp dès 89 € HT/mois, agent vocal IA dès 129 € HT/mois, les deux ensemble 199 € HT/mois, site web dès 49 € HT/mois, plus une mise en place unique à partir de 390 € HT par service. Pour un besoin spécifique (application, automatisation…), le prix est donné après un premier échange gratuit."
         }
       },
       {
@@ -503,51 +503,83 @@
   <section class="section section--wide" id="tarifs">
     <div class="section__head">
       <span class="eyebrow">05 — Tarifs</span>
-      <h2 class="section__title">Choisissez la formule qui vous va</h2>
-      <p class="section__sub">Deux fa&ccedil;ons simples de travailler ensemble.</p>
+      <h2 class="section__title">Des prix clairs, <em>service par service</em>.</h2>
+      <p class="section__sub">Un abonnement mensuel tout compris&nbsp;: hébergement, mises à jour et dépannage. Les commandes arrivent directement dans votre caisse quand elle le permet. Prix HT.</p>
     </div>
 
     <div class="pricing">
-      <div class="pricing__grid">
-
-        <!-- Formule 1 : achat -->
+      <div class="pricing__grid pricing__grid--4">
         <article class="pricing__card">
           <header class="pricing__card-head">
-            <h3 class="pricing__name">J&rsquo;ach&egrave;te mon site</h3>
-            <p class="pricing__target">Vous avez un budget pour investir une bonne fois pour toutes.</p>
+            <h3 class="pricing__name">Commande WhatsApp</h3>
+            <p class="pricing__target">Vos clients commandent par message ou par vocal.</p>
+            <p class="pricing__from">à partir de <strong>89&nbsp;€/mois</strong></p>
           </header>
-
           <ul class="pricing__list">
-            <li>Un paiement au d&eacute;part, &agrave; voir ensemble</li>
-            <li>Petite mensualit&eacute; pour l&rsquo;h&eacute;bergement</li>
-            <li>Aucun engagement dans le temps</li>
-            <li>Mises &agrave; jour et d&eacute;pannage inclus</li>
+            <li>Carte interactive et récapitulatif</li>
+            <li>Commandes dans votre caisse</li>
+            <li>Livraison et suivi du livreur (Complet, 99&nbsp;€)</li>
+            <li>400 commandes par mois incluses</li>
           </ul>
-
-          <a href="#contact" class="btn btn--ghost">Me contacter</a>
+          <a href="/commande-whatsapp-restaurant/#tarifs" class="btn btn--ghost">Voir les formules</a>
         </article>
 
-        <!-- Formule 2 : location -->
+        <article class="pricing__card">
+          <header class="pricing__card-head">
+            <h3 class="pricing__name">Agent vocal IA</h3>
+            <p class="pricing__target">Votre téléphone répond 24&nbsp;h/24, même en plein service.</p>
+            <p class="pricing__from">à partir de <strong>129&nbsp;€/mois</strong></p>
+          </header>
+          <ul class="pricing__list">
+            <li>Horaires, adresse, questions</li>
+            <li>Commandes et réservations dans votre caisse (159&nbsp;€)</li>
+            <li>Votre numéro actuel conservé</li>
+            <li>300 minutes d&rsquo;appel par mois incluses</li>
+          </ul>
+          <a href="/agent-vocal-ia-restaurant/#tarifs" class="btn btn--ghost">Voir les formules</a>
+        </article>
+
         <article class="pricing__card pricing__card--featured">
           <header class="pricing__card-head">
-            <h3 class="pricing__name">Je loue mon site</h3>
-            <p class="pricing__target">Vous d&eacute;butez ou pr&eacute;f&eacute;rez payer petit &agrave; petit.</p>
+            <h3 class="pricing__name">Pack WhatsApp + vocal</h3>
+            <p class="pricing__target">Plus aucune commande manquée, ni au téléphone ni par message.</p>
+            <p class="pricing__from"><strong>199&nbsp;€/mois</strong> au lieu de 258&nbsp;€</p>
           </header>
-
           <ul class="pricing__list">
-            <li>Tr&egrave;s peu de frais au d&eacute;but</li>
-            <li>Une seule mensualit&eacute; tout compris</li>
-            <li>Engagement d&rsquo;un an, puis libre chaque mois</li>
-            <li>Mises &agrave; jour et d&eacute;pannage inclus</li>
+            <li>WhatsApp Complet</li>
+            <li>Agent vocal Commande</li>
+            <li>Tout arrive au même endroit</li>
+            <li>Une seule mise en place, dès 590&nbsp;€</li>
           </ul>
-
           <a href="#contact" class="btn btn--primary">Me contacter</a>
         </article>
 
+        <article class="pricing__card">
+          <header class="pricing__card-head">
+            <h3 class="pricing__name">Site web</h3>
+            <p class="pricing__target">Site vitrine ou site de commande en ligne, à acheter ou à louer.</p>
+            <p class="pricing__from">à partir de <strong>49&nbsp;€/mois</strong></p>
+          </header>
+          <ul class="pricing__list">
+            <li>Vitrine&nbsp;: 0&nbsp;€ au départ en location</li>
+            <li>Commande en ligne&nbsp;: dans votre caisse</li>
+            <li>Achat possible, dès 690&nbsp;€</li>
+            <li>Hébergement et mises à jour inclus</li>
+          </ul>
+          <a href="/creation-site-web/#tarifs" class="btn btn--ghost">Voir les formules</a>
+        </article>
       </div>
+
+      <div class="pricing__custom">
+        <div>
+          <h3 class="pricing__name">Sur demande</h3>
+          <p>Applications métier (stock, préparation, fiches client), applications mobiles, logiciels internes, réservation en ligne, écrans d&rsquo;affichage, intégration de livreurs, automatisations&nbsp;: si c&rsquo;est numérique, parlons-en. Tarif adapté à votre projet.</p>
+        </div>
+        <a href="#contact" class="btn btn--ghost">En parler</a>
+      </div>
+      <p class="pricing__note">Mise en place à partir de 390&nbsp;€ par service (import de la carte, réglages, connexion à votre caisse, formation). Engagement de 12 mois sur les abonnements, puis résiliable chaque mois.</p>
     </div>
   </section>
-
 
   <!-- ============== FAQ ============== -->
   <section class="section" id="faq">
@@ -563,7 +595,7 @@
     <div class="faq">
       <details class="faq__item">
         <summary class="faq__q">Combien coûte un projet&nbsp;? <span class="faq__icon" aria-hidden="true"></span></summary>
-        <p class="faq__a">Ça dépend du projet&nbsp;: site, application, agent vocal, commande WhatsApp, automatisation, connexion à votre caisse… À titre indicatif, un <strong>site vitrine</strong> démarre autour de quelques centaines d'euros&nbsp;; un projet plus complet coûte plus selon les fonctionnalités. Vous choisissez d'<strong>acheter</strong> (un paiement de départ + petit hébergement mensuel) ou de <strong>louer</strong> (une seule mensualité tout compris). Le devis chiffré est gratuit&nbsp;: je vous donne un prix précis après notre premier échange.</p>
+        <p class="faq__a">Chaque service a son prix, affiché dans la section <a href="#tarifs">Tarifs</a>&nbsp;: commande WhatsApp dès 89&nbsp;€/mois, agent vocal dès 129&nbsp;€/mois, les deux ensemble 199&nbsp;€/mois, site web dès 49&nbsp;€/mois. S&rsquo;y ajoute une mise en place unique, à partir de 390&nbsp;€ par service. Pour un besoin plus spécifique (application, automatisation…), je vous donne un prix précis après un premier échange gratuit.</p>
       </details>
 
       <details class="faq__item">
