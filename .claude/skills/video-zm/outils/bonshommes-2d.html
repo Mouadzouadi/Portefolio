@@ -1,0 +1,39 @@
+<!doctype html><meta charset=utf-8><title>Bonshommes 2D</title><!-- A copier dans videos/. STYLE : 'trait' (noir et or) ou 'couleur'. --><style>@font-face{font-family:Inter;src:url(../fonts/inter-latin.woff2);font-weight:100 900}body{margin:0;width:1080px;height:1920px;overflow:hidden}svg{display:block}text{font-family:Inter;font-weight:800}</style><div id=r></div><script>
+const STYLE='couleur', col=STYLE=='couleur', K='#0c1320', G='#d6b483', L=14;
+const ln=(p,c=K,w=L)=>`<path d="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+// bonhomme : x,y = bassin ; bras/jambes en chemins relatifs
+function bon(x,y,{bg,bd,jg='q-20 80 -50 170',jd='q20 80 50 170',face='panique',toque,habit='#fff',s=1,cheveux}){
+ const peau=col?'#ffe0bd':'#fff',m=c=>c;
+ let t='';
+ t+=ln(`M-12 0 ${jg}`,K,col?26:L)+ln(`M12 0 ${jd}`,K,col?26:L);
+ if(col)t+=`<path d="M-62 14 Q-70 -200 0 -215 Q70 -200 62 14 Q0 34 -62 14Z" fill="${habit}" stroke="${K}" stroke-width="11"/>`;else t+=ln('M0 0 V-210');
+ t+=ln(`M${col?-48:0} -170 ${bg}`,K,L+(col?16:0))+ln(`M${col?48:0} -170 ${bd}`,K,L+(col?16:0));
+ if(col)t+=ln(`M-48 -170 ${bg}`,habit,14)+ln(`M48 -170 ${bd}`,habit,14);
+ t+=`<circle cy="-305" r="98" fill="${peau}" stroke="${K}" stroke-width="${col?11:L}"/>`;
+ if(cheveux)t+=`<path d="M-98 -310 Q-90 -420 10 -410 Q105 -400 97 -300 Q50 -365 -30 -360 Q-80 -350 -98 -310Z" fill="${cheveux}" stroke="${K}" stroke-width="9"/>`;
+ if(toque)t+=`<path d="M-78 -365 L-84 -440 Q-140 -470 -110 -530 Q-80 -575 -35 -545 Q0 -600 45 -545 Q100 -570 115 -520 Q130 -465 84 -440 L78 -365 Q0 -390 -78 -365Z" fill="#fff" stroke="${K}" stroke-width="${col?11:L}"/>`;
+ if(face=='panique')t+=`<circle cx="-34" cy="-318" r="21" fill="#fff" stroke="${K}" stroke-width="7"/><circle cx="36" cy="-318" r="21" fill="#fff" stroke="${K}" stroke-width="7"/><circle cx="-30" cy="-316" r="7" fill="${K}"/><circle cx="32" cy="-316" r="7" fill="${K}"/><ellipse cy="-255" rx="24" ry="20" fill="${K}"/>`;
+ if(face=='fache')t+=ln('M-55 -345 L-18 -328',K,9)+ln('M55 -345 L18 -328',K,9)+`<circle cx="-32" cy="-308" r="9" fill="${K}"/><circle cx="32" cy="-308" r="9" fill="${K}"/>`+ln('M-28 -248 Q0 -272 28 -248',K,9);
+ return `<g class="bon" data-x="${x}" data-y="${y}" data-s="${s}">${t}</g>`}
+const bulle=(x,y,w,t,q)=>`<g transform="translate(${x} ${y})"><path d="M30 0H${w-30}Q${w} 0 ${w} 30V90Q${w} 120 ${w-30} 120H${q+50}L${q} 165L${q} 120H30Q0 120 0 90V30Q0 0 30 0Z" fill="#fff" stroke="${K}" stroke-width="9"/><text x="${w/2}" y="78" font-size="50" text-anchor="middle" fill="${K}">${t}</text></g>`;
+let o=`<rect width="1080" height="1920" fill="${col?'#f3c876':'#f6f1e7'}"/>`;
+if(col){o+=`<rect y="1500" width="1080" height="420" fill="#c98b4b"/>`;
+ for(let i=0;i<7;i++)o+=`<path d="M${i*160-20} 560h160v80q-80 70 -160 0z" fill="${i%2?'#fff':'#c8432f'}" stroke="${K}" stroke-width="8"/>`;
+ o+=`<rect x="70" y="760" width="250" height="230" rx="14" fill="#2b4a3f" stroke="${K}" stroke-width="10"/><text x="195" y="850" font-size="48" fill="#fff" text-anchor="middle">TACOS</text><text x="195" y="925" font-size="40" fill="${G}" text-anchor="middle">BURGERS</text>`}
+o+=`<text x="540" y="350" font-size="104" text-anchor="middle" fill="${K}">12 h 30.</text><text x="540" y="470" font-size="76" text-anchor="middle" fill="${col?'#9c2f1f':'#a8793a'}">Le téléphone sonne.</text>`;
+o+=bon(420,1390,{toque:1,bg:'q-120 -10 -150 -130',bd:'q80 50 140 12',habit:'#fff'});
+// poele
+o+=`<g transform="translate(${col?222:270} 1085)">`+ln('M0 0 L-70 -20',K,22)+`<ellipse cx="-135" cy="-34" rx="72" ry="24" fill="${K}"/><path d="M-175 -60 q20 -90 60 -40 q30 -50 50 30" fill="${col?'#f08a24':G}" stroke="${K}" stroke-width="7"/></g>`;
+// comptoir + telephone
+o+=`<rect x="-20" y="1330" width="700" height="70" rx="12" fill="${col?'#8a4f28':'#fff'}" stroke="${K}" stroke-width="12"/><rect x="10" y="1400" width="640" height="330" fill="${col?'#a9673a':'#fff'}" stroke="${K}" stroke-width="12"/>`;
+o+=`<g id="tel"><rect x="-38" y="-75" width="76" height="150" rx="16" fill="${col?'#c8432f':G}" stroke="${K}" stroke-width="10"/><rect x="-24" y="-56" width="48" height="98" fill="#fff"/></g>`+ln('M630 1150 q40 40 35 95',col?'#c8432f':'#a8793a',12)+ln('M668 1120 q60 60 50 145',col?'#c8432f':'#a8793a',12);
+o+=bon(850,1560,{face:'fache',bg:'q-85 45 -10 105',bd:'q85 45 10 105',habit:'#3f6fae',cheveux:col?'#5b3620':0,s:1.05})+bulle(700,930,330,'Alors ??',130);
+r.innerHTML=`<svg width="1080" height="1920" viewBox="0 0 1080 1920">${o}</svg>`;
+// Animation : tout depend de t (secondes). Ici : telephone qui vibre, personnages qui respirent.
+window.DUREE = 3;
+window.dessiner = t => {
+  document.querySelectorAll('.bon').forEach((g, i) => { const {x, y, s} = g.dataset, b = Math.sin(t * 7 + i * 2); g.setAttribute('transform', `translate(${x} ${y}) rotate(${b * 1.5}) scale(${s} ${s * (1 + b * .008)})`); });
+  tel.setAttribute('transform', `translate(560 1235) rotate(${12 + (t % 1 < .6 ? Math.sin(t * 70) * 7 : 0)})`);
+};
+dessiner(0);
+</script>
