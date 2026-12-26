@@ -58,4 +58,5 @@ chez Twilio si le bot ne répond pas.
 ## Skills Claude
 
 `.claude/skills/` : `site-zm` (modifier et mettre en ligne), `seo-zm` (fiche Google, Search Console, liens), `video-zm` (vidéos courtes).
+Agent vidéo, de l'idée à la publication : `claude --agent video-zm`.
 Ouvrir ce dossier dans Claude Code pour les avoir. Dépôt public : rien de confidentiel dedans.
