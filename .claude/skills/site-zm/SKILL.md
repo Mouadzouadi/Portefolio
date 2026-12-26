@@ -35,3 +35,4 @@ Retour arrière : `rsync -a "$(ls -d ~/zm-site-backups/* | tail -1)/" ~/sites/zm
 - N'annoncer que ce qui existe. La connexion aux caisses se fait au cas par cas (« quand elle le permet »).
 - Contact : contact@zmsolutions.fr, 07 71 03 23 75. Intervention partout en France, basé à Blois.
 - Style : bleu nuit, ivoire, or ; sobre ; phrases courtes, sans jargon.
+- Avant de toucher à l'apparence : skill `unslop` (retirer ce qui fait IA) et `apple-design` (clarté, tailles, contrastes). Pour les textes : skill `boileau`. Garder les mots recherchés sur Google dans les titres, ne rien inventer sur Mouad ni sur les clients.
