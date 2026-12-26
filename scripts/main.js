@@ -14,9 +14,9 @@
 import { loadJSON } from './utils/dom.js?v=3db957c402';
 import { initNav }     from './modules/nav.js?v=bf555d1cbe';
 import { initReveal }  from './modules/reveal.js?v=f8d5afbf75';
-import { initAgent }   from './modules/agent.js?v=33ea8764bc';
+import { initAgent }   from './modules/agent.js?v=fc249670ca';
 import { initShop }    from './modules/shop.js?v=c6b08792cb';
-import { initContact } from './modules/contact.js?v=bbbaf37cc1';
+import { initContact } from './modules/contact.js?v=b2d0481182';
 
 /** Lance un module en isolant ses erreurs (un crash n'arrête pas les autres). */
 function safeInit(name, fn) {

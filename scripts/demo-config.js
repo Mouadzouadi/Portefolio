@@ -11,7 +11,7 @@ export const RETELL_SDK_URL = 'https://esm.sh/retell-client-js-sdk@3.0.3';
 
 /** Un bouton par cas d'usage ; mêmes clés que api/use-cases.php. Le premier est sélectionné par défaut. */
 export const USE_CASES = {
-  fastfood: { label: 'Restaurant', shopName: 'Restaurant — prise de commande' },
-  coiffeur: { label: 'Coiffeur', shopName: 'Salon de coiffure — prise de rendez-vous' },
-  auto: { label: 'Garage', shopName: 'Garage automobile — diagnostic et rendez-vous' },
+  fastfood: { label: 'Restaurant', shopName: 'Restaurant, prise de commande' },
+  coiffeur: { label: 'Coiffeur', shopName: 'Salon de coiffure, prise de rendez-vous' },
+  auto: { label: 'Garage', shopName: 'Garage automobile, diagnostic et rendez-vous' },
 };

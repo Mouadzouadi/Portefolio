@@ -14,7 +14,7 @@ Répondre en français simple. Site statique (HTML, CSS, JS) hébergé chez Info
 | Accueil, tarifs, FAQ, données Google | `index.html` (un prix ou une réponse de FAQ apparaît aussi dans le JSON-LD en haut du fichier) |
 | Pages services et mentions légales | `pages/<adresse>.html` ; jamais `<adresse>/index.html`, qui est généré |
 | En-tête, pied, menu des pages services | `tools/pages.py` (l'accueil a les siens dans `index.html`) |
-| Couleurs, polices | `styles/base/tokens.css` ; sections dans `styles/sections/` |
+| Couleurs, polices | `styles/base/tokens.css` ; apparence dans `styles/refonte.css` (chargé en dernier, il l'emporte sur `styles/sections/`) |
 | Démo vocale | `api/use-cases.php` (rôles) et `scripts/demo-config.js` (boutons), mêmes clés |
 
 ## Étapes
@@ -34,5 +34,5 @@ Retour arrière : `rsync -a "$(ls -d ~/zm-site-backups/* | tail -1)/" ~/sites/zm
 - `api/config.php` (clé Retell) reste sur le serveur : ne pas le lire, l'afficher ni le commiter.
 - N'annoncer que ce qui existe. La connexion aux caisses se fait au cas par cas (« quand elle le permet »).
 - Contact : contact@zmsolutions.fr, 07 71 03 23 75. Intervention partout en France, basé à Blois.
-- Style : bleu nuit, ivoire, or ; sobre ; phrases courtes, sans jargon.
+- Style : fond ivoire, bleu nuit, or ; bas de page et agent vocal en bleu nuit, blocs beiges (pas de blanc sur le beige) ; s'adresser à tous les métiers, pas seulement aux restaurants ; clarté façon Apple (police système, grands titres centrés, blocs arrondis, une idée par écran) ; phrases courtes, sans jargon. Pas de titres numérotés, de majuscules espacées ni de titres en deux couleurs.
 - Avant de toucher à l'apparence : skill `unslop` (retirer ce qui fait IA) et `apple-design` (clarté, tailles, contrastes). Pour les textes : skill `boileau`. Garder les mots recherchés sur Google dans les titres, ne rien inventer sur Mouad ni sur les clients.

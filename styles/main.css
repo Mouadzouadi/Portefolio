@@ -35,3 +35,6 @@
 
 /* --- Responsive (toujours en dernier pour overrides) --- */
 @import url("utils/responsive.css?v=5");
+
+/* --- Apparence du site (remplace les reglages plus anciens ci-dessus) --- */
+@import url("refonte.css");

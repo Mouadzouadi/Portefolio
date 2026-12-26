@@ -4,15 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Commande WhatsApp pour restaurant | ZM Solutions</title>
-  <meta name="description" content="Vos clients commandent sur WhatsApp, l&#x27;assistant IA prend la commande 24h/24 et l&#x27;envoie en cuisine. Sans commission. Démo à tester par QR code." />
+  <meta name="description" content="Vos clients commandent sur WhatsApp, l&#x27;assistant IA prend la commande 24h/24 et l&#x27;envoie en cuisine. Prix fixe par mois. Démo à tester par QR code." />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://zmsolutions.fr/commande-whatsapp-restaurant/" />
-  <meta name="theme-color" content="#0c1320" />
+  <meta name="theme-color" content="#f6f1e7" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ZM Solutions" />
   <meta property="og:locale" content="fr_FR" />
   <meta property="og:title" content="Commande WhatsApp pour restaurant | ZM Solutions" />
-  <meta property="og:description" content="Vos clients commandent sur WhatsApp, l&#x27;assistant IA prend la commande 24h/24 et l&#x27;envoie en cuisine. Sans commission. Démo à tester par QR code." />
+  <meta property="og:description" content="Vos clients commandent sur WhatsApp, l&#x27;assistant IA prend la commande 24h/24 et l&#x27;envoie en cuisine. Prix fixe par mois. Démo à tester par QR code." />
   <meta property="og:url" content="https://zmsolutions.fr/commande-whatsapp-restaurant/" />
   <meta property="og:image" content="https://zmsolutions.fr/img/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -23,8 +23,7 @@
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2" />
   <!-- Polices hebergees sur le site (styles/base/fonts.css) : prechargees, elles s'affichent sans attendre le CSS. -->
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/styles/site.css?v=0784201048" />
+  <link rel="stylesheet" href="/styles/site.css?v=547d8187d2" />
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -51,7 +50,7 @@
       "name": "Assistant de commande WhatsApp pour restaurant",
       "serviceType": "Assistant de commande WhatsApp pour restaurant",
       "url": "https://zmsolutions.fr/commande-whatsapp-restaurant/",
-      "description": "Vos clients commandent sur WhatsApp, l'assistant IA prend la commande 24h/24 et l'envoie en cuisine. Sans commission. Démo à tester par QR code.",
+      "description": "Vos clients commandent sur WhatsApp, l'assistant IA prend la commande 24h/24 et l'envoie en cuisine. Prix fixe par mois. Démo à tester par QR code.",
       "provider": {
         "@id": "https://zmsolutions.fr/#organization"
       },
@@ -78,7 +77,7 @@
           "name": "Prenez-vous une commission sur les commandes ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Non. Contrairement aux plateformes de livraison, il n'y a aucune commission par commande : vous payez l'outil, pas un pourcentage de votre chiffre d'affaires."
+            "text": "Non. Vous payez l'outil, au mois. Aucun pourcentage n'est pris sur vos ventes."
           }
         },
         {
@@ -86,7 +85,7 @@
           "name": "Comment l'équipe reçoit-elle les commandes ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Directement sur votre tablette de commande (votre caisse), connectée par API : détail, total, adresse. Si votre caisse n'a pas d'API, dans un groupe Telegram avec des boutons pour faire avancer la commande. Le client est prévenu automatiquement à chaque étape."
+            "text": "Dans votre caisse quand elle permet une connexion : détail, total, adresse. Sinon, dans un groupe Telegram avec des boutons pour faire avancer la commande. Le client est prévenu automatiquement à chaque étape."
           }
         },
         {
@@ -102,7 +101,7 @@
           "name": "Combien ça coûte ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "À partir de 89 € HT par mois (99 € avec la livraison et le suivi du livreur), 400 commandes incluses, plus une mise en place à partir de 390 € HT. Aucune commission sur vos ventes."
+            "text": "À partir de 89 € HT par mois (99 € avec la livraison et le suivi du livreur), 400 commandes incluses, plus une mise en place à partir de 390 € HT."
           }
         },
         {
@@ -120,14 +119,11 @@
   </script>
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
-
   <header class="nav" id="nav">
     <a href="/" class="nav__brand">
       <picture><source srcset="/img/logo.webp" type="image/webp" /><img src="/img/logo.png" alt="" class="nav__logo" width="102" height="56" /></picture>
       <span class="nav__wordmark">
         <span class="nav__wordmark-main">ZM Solutions</span>
-        <span class="nav__wordmark-sub">Digitalisation · IA · Sur-mesure</span>
       </span>
     </a>
     <nav class="nav__links" aria-label="Navigation principale">
@@ -136,7 +132,7 @@
       <a href="/commande-whatsapp-restaurant/" aria-current="page">WhatsApp</a>
       <a href="/creation-site-web/">Site web</a>
       <a href="/#tarifs">Tarifs</a>
-      <a href="/#contact" class="nav__cta">Échanger</a>
+      <a href="/#contact" class="nav__cta">Me contacter</a>
     </nav>
     <button class="nav__burger" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -146,9 +142,8 @@
   <main id="top">
     <section class="section page-hero">
       <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <span>Commande WhatsApp pour restaurant</span></nav>
-      <span class="eyebrow">Commande par WhatsApp</span>
-      <h1 class="section__title">Vos clients commandent <em>sur WhatsApp</em>, l'IA s'occupe du reste.</h1>
-      <p class="section__sub">Vos clients ont déjà WhatsApp. Ils écrivent (ou envoient un vocal) au numéro du restaurant&nbsp;: l'assistant présente la carte, prend la commande, la fait valider et l'envoie en cuisine. Sans application à installer et sans commission sur vos ventes.</p>
+      <h1 class="section__title">Commande WhatsApp pour restaurant : le client écrit, la cuisine reçoit</h1>
+      <p class="section__sub">Vos clients ont déjà WhatsApp. Ils écrivent (ou envoient un vocal) au numéro du restaurant&nbsp;: l'assistant présente la carte, prend la commande, la fait valider et l'envoie en cuisine. Rien à installer pour vos clients.</p>
     </section>
 
     <article class="section prose">
@@ -175,7 +170,7 @@
       </ul>
       <h3>Pour votre équipe</h3>
       <ul>
-        <li>Les commandes sur votre tablette de commande, connectée par API (ou, à défaut, dans un groupe Telegram avec un bouton par étape).</li>
+        <li>Les commandes dans votre caisse quand elle le permet, ou dans un groupe Telegram avec un bouton par étape.</li>
         <li>La reprise de la conversation par un humain quand c'est nécessaire.</li>
         <li>Les horaires, fermetures et promotions réglables depuis une mini-application.</li>
         <li>Une demande d'avis Google envoyée après la commande, pour faire grimper votre note.</li>
@@ -210,7 +205,7 @@
     </article>
 
     <section class="section" id="faq">
-      <div class="section__head"><span class="eyebrow">Questions fréquentes</span><h2 class="section__title">Vos questions, <em>mes réponses</em>.</h2></div>
+      <div class="section__head"><h2 class="section__title">Questions fréquentes</h2></div>
       <div class="faq">
         <details class="faq__item">
           <summary class="faq__q">Mes clients doivent-ils installer quelque chose&nbsp;? <span class="faq__icon" aria-hidden="true"></span></summary>
@@ -218,11 +213,11 @@
         </details>
         <details class="faq__item">
           <summary class="faq__q">Prenez-vous une commission sur les commandes&nbsp;? <span class="faq__icon" aria-hidden="true"></span></summary>
-          <p class="faq__a">Non. Contrairement aux plateformes de livraison, il n'y a aucune commission par commande&nbsp;: vous payez l'outil, pas un pourcentage de votre chiffre d'affaires.</p>
+          <p class="faq__a">Non. Vous payez l'outil, au mois. Aucun pourcentage n'est pris sur vos ventes.</p>
         </details>
         <details class="faq__item">
           <summary class="faq__q">Comment l'équipe reçoit-elle les commandes&nbsp;? <span class="faq__icon" aria-hidden="true"></span></summary>
-          <p class="faq__a">Directement sur votre tablette de commande (votre caisse), connectée par API&nbsp;: détail, total, adresse. Si votre caisse n'a pas d'API, dans un groupe Telegram avec des boutons pour faire avancer la commande. Le client est prévenu automatiquement à chaque étape.</p>
+          <p class="faq__a">Dans votre caisse quand elle permet une connexion&nbsp;: détail, total, adresse. Sinon, dans un groupe Telegram avec des boutons pour faire avancer la commande. Le client est prévenu automatiquement à chaque étape.</p>
         </details>
         <details class="faq__item">
           <summary class="faq__q">Et si le client a une question que l'IA ne sait pas traiter&nbsp;? <span class="faq__icon" aria-hidden="true"></span></summary>
@@ -230,7 +225,7 @@
         </details>
         <details class="faq__item">
           <summary class="faq__q">Combien ça coûte&nbsp;? <span class="faq__icon" aria-hidden="true"></span></summary>
-          <p class="faq__a">À partir de 89&nbsp;€ HT par mois (99&nbsp;€ avec la livraison et le suivi du livreur), 400 commandes incluses, plus une mise en place à partir de 390&nbsp;€ HT. Aucune commission sur vos ventes.</p>
+          <p class="faq__a">À partir de 89&nbsp;€ HT par mois (99&nbsp;€ avec la livraison et le suivi du livreur), 400 commandes incluses, plus une mise en place à partir de 390&nbsp;€ HT.</p>
         </details>
         <details class="faq__item">
           <summary class="faq__q">Puis-je fermer les commandes ou faire une promotion&nbsp;? <span class="faq__icon" aria-hidden="true"></span></summary>
@@ -241,9 +236,8 @@
 
     <section class="section section--dark page-cta">
       <div class="section__head">
-        <span class="eyebrow">Parlons de votre commerce</span>
-        <h2 class="section__title">Un premier échange, <em>gratuit et sans engagement</em>.</h2>
-        <p class="section__sub">Je vous rappelle sous 24&nbsp;h pour comprendre votre besoin et vous donner un prix précis.</p>
+        <h2 class="section__title">Parlons de votre commerce</h2>
+        <p class="section__sub">Le premier échange est gratuit et sans engagement. Je vous réponds sous 24&nbsp;h.</p>
       </div>
       <div class="page-cta__actions">
         <a href="/#contact" class="btn btn--primary">Demander un devis</a>
@@ -258,7 +252,7 @@
         <picture><source srcset="/img/logo.webp" type="image/webp" /><img src="/img/logo.png" alt="" width="102" height="56" loading="lazy" /></picture>
         <div>
           <strong>ZM Solutions</strong>
-          <span>Zouadi Mouad — Ingénieur Logiciel et Intelligence Artificielle</span>
+          <span>Mouad Zouadi, ingénieur logiciel et IA</span>
         </div>
       </div>
       <nav class="footer__nav" aria-label="Pied de page">
@@ -270,7 +264,7 @@
       </nav>
     </div>
     <div class="footer__bottom">
-      <small>© <span id="year"></span> ZM Solutions — Tous droits réservés.</small>
+      <small>© <span id="year"></span> ZM Solutions, tous droits réservés</small>
     </div>
   </footer>
   <script type="module" src="/scripts/page.js?v=83d33ae494"></script>

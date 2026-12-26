@@ -34,7 +34,7 @@ export function initContact() {
 
       if (res.ok) {
         feedback.style.color = 'var(--gold-2)';
-        feedback.textContent = 'Merci ! Votre demande a bien été envoyée — je reviens vers vous sous 24 h.';
+        feedback.textContent = 'Merci. Votre demande est bien envoyée, je vous réponds sous 24 h.';
         form.reset();
       } else {
         throw new Error(json?.errors?.[0]?.message ?? 'Erreur inconnue');

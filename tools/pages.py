@@ -3,7 +3,7 @@
   python3 tools/pages.py
 
 Chaque source pages/<adresse>.html commence par un commentaire <!--meta {...}--> (JSON) :
-  title, description, h1, eyebrow, lede, faq [[question, reponse], ...], service (nom du service pour Google)
+  title, description, h1, lede, faq [[question, reponse], ...], service (nom du service pour Google)
 puis le contenu HTML de la page. Sortie : <adresse>/index.html (adresse propre : https://zmsolutions.fr/<adresse>/).
 Le plan du site (sitemap.xml) est regenere avec la page d'accueil et toutes ces pages ; <lastmod> = date du
 dernier commit qui a modifie la source de la page (aujourd'hui si elle a des modifications non commitees).
@@ -36,7 +36,7 @@ LAYOUT = """<!doctype html>
   <meta name="description" content="{description}" />
   <meta name="robots" content="{robots}" />
   <link rel="canonical" href="{url}" />
-  <meta name="theme-color" content="#0c1320" />
+  <meta name="theme-color" content="#f6f1e7" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ZM Solutions" />
   <meta property="og:locale" content="fr_FR" />
@@ -52,24 +52,20 @@ LAYOUT = """<!doctype html>
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2" />
   <!-- Polices hebergees sur le site (styles/base/fonts.css) : prechargees, elles s'affichent sans attendre le CSS. -->
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/styles/site.css?v={css}" />
 {jsonld}
 </head>
 <body>
-  <div class="grain" aria-hidden="true"></div>
-
   <header class="nav" id="nav">
     <a href="/" class="nav__brand">
       <picture><source srcset="/img/logo.webp" type="image/webp" /><img src="/img/logo.png" alt="" class="nav__logo" width="102" height="56" /></picture>
       <span class="nav__wordmark">
         <span class="nav__wordmark-main">ZM Solutions</span>
-        <span class="nav__wordmark-sub">Digitalisation · IA · Sur-mesure</span>
       </span>
     </a>
     <nav class="nav__links" aria-label="Navigation principale">
 {nav}
-      <a href="/#contact" class="nav__cta">Échanger</a>
+      <a href="/#contact" class="nav__cta">Me contacter</a>
     </nav>
     <button class="nav__burger" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -79,7 +75,6 @@ LAYOUT = """<!doctype html>
   <main id="top">
     <section class="section page-hero">
       <nav class="crumbs" aria-label="Fil d'Ariane"><a href="/">Accueil</a> <span aria-hidden="true">›</span> <span>{crumb}</span></nav>
-      <span class="eyebrow">{eyebrow}</span>
       <h1 class="section__title">{h1}</h1>
       <p class="section__sub">{lede}</p>
     </section>
@@ -90,9 +85,8 @@ LAYOUT = """<!doctype html>
 {faq}
     <section class="section section--dark page-cta">
       <div class="section__head">
-        <span class="eyebrow">Parlons de votre commerce</span>
-        <h2 class="section__title">Un premier échange, <em>gratuit et sans engagement</em>.</h2>
-        <p class="section__sub">Je vous rappelle sous 24&nbsp;h pour comprendre votre besoin et vous donner un prix précis.</p>
+        <h2 class="section__title">Parlons de votre commerce</h2>
+        <p class="section__sub">Le premier échange est gratuit et sans engagement. Je vous réponds sous 24&nbsp;h.</p>
       </div>
       <div class="page-cta__actions">
         <a href="/#contact" class="btn btn--primary">Demander un devis</a>
@@ -113,7 +107,7 @@ FOOTER = """  <footer class="footer">
         <picture><source srcset="/img/logo.webp" type="image/webp" /><img src="/img/logo.png" alt="" width="102" height="56" loading="lazy" /></picture>
         <div>
           <strong>ZM Solutions</strong>
-          <span>Zouadi Mouad — Ingénieur Logiciel et Intelligence Artificielle</span>
+          <span>Mouad Zouadi, ingénieur logiciel et IA</span>
         </div>
       </div>
       <nav class="footer__nav" aria-label="Pied de page">
@@ -125,7 +119,7 @@ FOOTER = """  <footer class="footer">
       </nav>
     </div>
     <div class="footer__bottom">
-      <small>© <span id="year"></span> ZM Solutions — Tous droits réservés.</small>
+      <small>© <span id="year"></span> ZM Solutions, tous droits réservés</small>
     </div>
   </footer>"""
 
@@ -154,12 +148,12 @@ def render(slug, meta, body, v):
     jsonld = '  <script type="application/ld+json">\n' + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=2) + "\n  </script>"
     faq_html = ""
     if faq:
-        faq_html = '\n    <section class="section" id="faq">\n      <div class="section__head"><span class="eyebrow">Questions fréquentes</span><h2 class="section__title">Vos questions, <em>mes réponses</em>.</h2></div>\n      <div class="faq">\n' + "\n".join(
+        faq_html = '\n    <section class="section" id="faq">\n      <div class="section__head"><h2 class="section__title">Questions fréquentes</h2></div>\n      <div class="faq">\n' + "\n".join(
             '        <details class="faq__item">\n          <summary class="faq__q">%s <span class="faq__icon" aria-hidden="true"></span></summary>\n          <p class="faq__a">%s</p>\n        </details>' % (q, a) for q, a in faq) + "\n      </div>\n    </section>\n"
     nav = "\n".join('      <a href="%s"%s>%s</a>' % (h, ' aria-current="page"' if h == "/" + slug + "/" else "", t) for h, t in NAV)
     return LAYOUT.format(title=esc(meta["title"]), description=esc(meta["description"]), url=url, site=SITE, css=v["css"], js=v["page_js"],
                          robots=meta.get("robots", "index, follow, max-image-preview:large"), jsonld=jsonld, nav=nav,
-                         crumb=esc(meta.get("crumb", meta["h1_text"])), eyebrow=meta["eyebrow"], h1=meta["h1"], lede=meta["lede"],
+                         crumb=esc(meta.get("crumb", meta["h1_text"])), h1=meta["h1"], lede=meta["lede"],
                          body=body.rstrip(), faq=faq_html, footer=FOOTER)
 
 

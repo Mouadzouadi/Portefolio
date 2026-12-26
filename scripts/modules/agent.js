@@ -8,7 +8,7 @@
  *   4. Fin d'appel (`call_ended` ou « Raccrocher ») : nettoyage et message.
  */
 import { $, $$ } from '../utils/dom.js?v=3db957c402';
-import { ENDPOINT, RETELL_SDK_URL, USE_CASES } from '../demo-config.js?v=054a34374a';
+import { ENDPOINT, RETELL_SDK_URL, USE_CASES } from '../demo-config.js?v=76b3558e55';
 
 const BAR_COUNT = 32;
 

@@ -20,7 +20,7 @@ img/                          images optimisées (WebP + repli JPG/PNG), photos 
 data/menu.json                carte de la démo boutique
 tools/build.py                construit tout : site.css, empreintes des scripts, pages dédiées, sitemap
 tools/pages.py                pages dédiées, 404 et sitemap.xml (appelé par build.py)
-fonts/                        polices hébergées (Inter, Playfair Display)
+fonts/                        police hébergée (Inter ; les appareils Apple utilisent la leur)
 ```
 
 ## Modifier le site

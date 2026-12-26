@@ -10,7 +10,7 @@
   <meta name="author" content="Mouad Zouadi — ZM Solutions" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://zmsolutions.fr/" />
-  <meta name="theme-color" content="#0c1320" />
+  <meta name="theme-color" content="#f6f1e7" />
 
 
   <!-- ===== Open Graph (partage réseaux sociaux) ===== -->
@@ -36,8 +36,7 @@
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2" />
   <!-- Polices hebergees sur le site (styles/base/fonts.css) : prechargees, elles s'affichent sans attendre le CSS. -->
   <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/styles/site.css?v=0784201048" />
+  <link rel="stylesheet" href="/styles/site.css?v=547d8187d2" />
 
   <!-- ===== Données structurées : entreprise locale (Google) ===== -->
   <script type="application/ld+json">
@@ -119,7 +118,7 @@
         "name": "Suis-je propriétaire de ce qui est créé et de mes données ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Oui, totalement. Ce qui est créé pour vous vous appartient, ainsi que toutes vos données (clients, commandes, stock). Vous pouvez les récupérer ou changer de prestataire quand vous voulez : aucun verrouillage, aucun abonnement caché."
+          "text": "Oui, totalement. Ce qui est créé pour vous vous appartient, ainsi que toutes vos données (clients, commandes, stock). Vous pouvez les récupérer ou changer de prestataire quand vous voulez."
         }
       },
       {
@@ -127,7 +126,7 @@
         "name": "Faut-il être à l'aise avec l'informatique ?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Non, aucune compétence technique requise. Les interfaces sont en français et volontairement simples. À la livraison, je vous forme à la prise en main (en visio ou sur place) et je laisse un mode d'emploi clair. Vous et votre équipe êtes autonomes en quelques minutes."
+          "text": "Non, aucune compétence technique requise. Les interfaces sont en français et volontairement simples. À la livraison, je vous forme à la prise en main (en visio ou sur place) et je laisse un mode d'emploi clair. Vous pouvez me rappeler si une question revient."
         }
       },
       {
@@ -159,8 +158,6 @@
   </script>
 </head>
 <body>
-  <!-- Grain texture overlay -->
-  <div class="grain" aria-hidden="true"></div>
 
   <!-- ============== NAV ============== -->
   <header class="nav" id="nav">
@@ -168,7 +165,6 @@
       <picture><source srcset="/img/logo.webp" type="image/webp" /><img src="/img/logo.png" alt="" class="nav__logo" width="102" height="56" /></picture>
       <span class="nav__wordmark">
         <span class="nav__wordmark-main">ZM Solutions</span>
-        <span class="nav__wordmark-sub">Digitalisation · IA · Sur-mesure</span>
       </span>
     </a>
     <nav class="nav__links" aria-label="Navigation principale">
@@ -178,7 +174,7 @@
       <a href="#metier">Site de commande</a>
       <a href="#tarifs">Tarifs</a>
       <a href="#faq">FAQ</a>
-      <a href="#contact" class="nav__cta">Échanger</a>
+      <a href="#contact" class="nav__cta">Me contacter</a>
     </nav>
     <button class="nav__burger" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -187,119 +183,75 @@
 
   <!-- ============== HERO PERSONNEL ============== -->
   <section class="hero" id="top">
-    <div class="hero__grid hero__grid--intro">
-      <div class="hero__content">
-        <p class="hero__meta">Mouad Zouadi — ingénieur logiciel et IA</p>
-        <h1 class="hero__title">
-          Agent vocal IA, commande WhatsApp et outils numériques <span class="hl">sur-mesure</span> pour votre commerce.
-        </h1>
-
-        <p class="hero__lede">
-          Un standard qui répond à votre téléphone 24/7, des commandes prises sur WhatsApp, la connexion à votre
-          caisse ou tablette de commande, des automatisations, des applications, des sites… <strong>à peu près tout
-          ce qui touche au numérique</strong>, partout en France.
-        </p>
-        <p class="hero__cred">
-          Ingénieur ESILV, en alternance chez Procter <span class="amp">&amp;</span> Gamble sur des solutions IA en production.
-          Pas de template, pas d'abonnement caché.
-        </p>
-
-        <div class="hero__ctas">
-          <a href="#valeur" class="btn btn--primary">
-            <span class="btn__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v3M12 18v3M5 12H2M22 12h-3M5.6 5.6 7.7 7.7M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg>
-            </span>
-            Voir ce que je propose
-          </a>
-          <a href="#contact" class="btn btn--ghost">Travailler avec moi →</a>
-        </div>
-      </div>
-
-      <!-- Encart des demos : remplace la photo, mene directement aux essais. -->
-      <aside class="hero__try" aria-label="Démos à essayer">
-        <p class="hero__try-title">Essayez en direct</p>
-        <a href="#agent" class="hero__try-item">
-          <span class="hero__try-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
-          <span><strong>Agent vocal</strong><small>Appelez-le depuis le navigateur et passez commande.</small></span>
-        </a>
-        <a href="#whatsapp" class="hero__try-item">
-          <span class="hero__try-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg></span>
-          <span><strong>Commande WhatsApp</strong><small>Scannez le QR code et écrivez au restaurant de démo.</small></span>
-        </a>
-        <a href="#metier" class="hero__try-item">
-          <span class="hero__try-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span>
-          <span><strong>Site de commande</strong><small>Remplissez un panier, sans commission.</small></span>
-        </a>
-      </aside>
+    <h1 class="hero__title"><span class="hero__kw">Agent vocal IA, WhatsApp, sites et applications pour les commerces</span> <span class="ph">Vous faites votre métier.</span> <span class="ph">Je m'occupe du numérique.</span></h1>
+    <p class="hero__lede">Un standard qui répond au téléphone, des commandes par message, un site, un logiciel pour l'équipe. Pour les restaurants, les coiffeurs, les garages, les boutiques et les artisans, partout en France.</p>
+    <div class="hero__ctas"><a href="#agent" class="btn btn--primary">Appeler l'agent de démo</a><a href="#contact" class="btn btn--ghost">Parler de mon projet</a></div>
+    <div class="trio" aria-hidden="true">
+      <div class="tel tel--cote"><div class="tel__in"><div class="tel__bar"><i></i><span>Restaurant<small>en ligne</small></span></div><div class="tel__chat"><p class="b me">Bonsoir, un menu burger et une grande frites svp</p><p class="b">C'est noté. Quelle boisson avec le menu&nbsp;?</p><p class="b me">un coca. et sans oignons</p><p class="b"><strong>1 menu burger</strong>, coca, sans oignons<br><strong>1 grande frites</strong><br>Je valide&nbsp;?<em>Valider</em><em>Modifier</em></p></div></div></div>
+      <div class="tel tel--call"><div class="tel__in"><div class="call"><small>Appel en cours, 0:42</small><strong>Salon de coiffure</strong><p class="c">Bonjour, que puis-je faire pour vous&nbsp;?</p><p>Une coupe femme, plutôt samedi</p><p class="c">Samedi, j'ai 10&nbsp;h ou 14&nbsp;h&nbsp;30</p><p>14&nbsp;h&nbsp;30, c'est parfait</p><p class="c">C'est réservé. À quel nom&nbsp;?</p></div></div></div>
+      <div class="tel tel--cote"><div class="tel__in"><div class="site"><strong>Garage</strong><small>Prendre rendez-vous en ligne</small><ul class="site__l"><li>Vidange<span>45 min</span></li><li class="on">Freins avant<span>1 h 30</span></li><li>Pneus<span>1 h</span></li><li>Diagnostic<span>30 min</span></li></ul><small>Mardi 14</small><div class="site__h"><span>8 h 30</span><span class="on">10 h</span><span>14 h</span></div><span class="site__b">Réserver</span></div></div></div>
     </div>
   </section>
 
   <!-- ============== VALEUR ============== -->
   <section class="section" id="valeur">
     <div class="section__head">
-      <span class="eyebrow">01 — Ce que je propose</span>
-      <h2 class="section__title">Tout le numérique de votre commerce, sous <em>un même toit</em>.</h2>
-      <p class="section__sub">
-        Agent vocal, commande par WhatsApp, applications métier,
-        sites vitrines, applications mobiles, automatisations… Je conçois <strong>chaque outil
-        sur-mesure</strong>, pensé pour votre commerce et vos clients.
-      </p>
+      <h2 class="section__title">Ce que je fabrique pour votre commerce</h2>
+      <p class="section__sub">Je suis Mouad Zouadi, ingénieur ESILV en logiciel et IA, en alternance chez Procter <span class="amp">&amp;</span> Gamble. Chaque outil est conçu pour votre établissement, partout en France.</p>
     </div>
 
     <div class="cards">
       <article class="card">
-        <div class="card__num">01</div>
-        <h3>Agent vocal et WhatsApp IA</h3>
-        <p>Répond au téléphone et sur WhatsApp 24/7&nbsp;: prend les commandes, donne les horaires, propose un créneau. Voix naturelle, sur-mesure pour votre établissement.</p>
+        <h3>Agent vocal et commande WhatsApp</h3>
+        <p>Il répond au téléphone et sur WhatsApp, jour et nuit&nbsp;: il prend les commandes et les rendez-vous, donne vos horaires et vos prix.</p>
         <ul class="card__list">
-          <li>Zéro appel ni message manqué</li>
+          <li>Répond pendant le service, quand personne ne peut décrocher</li>
           <li>Commande WhatsApp avec carte interactive</li>
-          <li>Commandes envoyées directement en cuisine</li>
-          <li>Personnalisation complète</li>
+          <li>Chaque demande arrive écrite à votre équipe</li>
         </ul>
       </article>
 
       <article class="card">
-        <div class="card__num">02</div>
         <h3>Applications métier</h3>
-        <p>Stock, préparation Click <span class="amp">&amp;</span> Collect, fiches client, caisse, reporting. Une interface en français, pensée pour être utilisée rapidement par votre équipe en service.</p>
+        <p>Stock, préparation des retraits, fiches client, suivi des ventes. Des écrans en français que votre équipe utilise en plein service.</p>
         <ul class="card__list">
-          <li>Tableau de bord clair et ergonomique</li>
-          <li>Accès sécurisé, multi-utilisateurs</li>
+          <li>Un tableau de bord par poste</li>
+          <li>Un accès par personne</li>
           <li>Hébergement et maintenance inclus</li>
         </ul>
       </article>
 
 
       <article class="card">
-        <div class="card__num">03</div>
         <h3>Sites et applications mobiles</h3>
-        <p>Site vitrine ou e-commerce, application mobile iOS / Android, logiciel PC en interne. Tout est conçu sur-mesure, sans abonnement caché ni dépendance à un éditeur tiers.</p>
+        <p>Site vitrine ou de commande, application iPhone et Android, logiciel interne sur ordinateur.</p>
         <ul class="card__list">
           <li>Sites vitrines et e-commerce</li>
-          <li>Apps iOS / Android natives ou web</li>
+          <li>Applications iPhone et Android</li>
           <li>Outils internes et automatisations</li>
         </ul>
       </article>
     </div>
 
-    <p class="cards__more">
-      Réservation en ligne, caisse connectée, écrans d'affichage, intégration livreurs,
-      automatisations internes : si un besoin numérique n'est pas listé ici,
-      contactez-moi pour en discuter.
-    </p>
+    <div class="metiers">
+      <h3>Ce que je peux faire, métier par métier</h3>
+      <dl>
+        <div><dt>Restaurant, snack</dt><dd>Commandes par téléphone, WhatsApp et sur votre site</dd></div>
+        <div><dt>Coiffeur, institut</dt><dd>Rendez-vous pris par téléphone, site avec vos prestations</dd></div>
+        <div><dt>Garage</dt><dd>Demandes et rendez-vous par téléphone, suivi des véhicules</dd></div>
+        <div><dt>Boulangerie, boutique</dt><dd>Commandes à retirer, vente en ligne, gestion du stock</dd></div>
+        <div><dt>Artisan</dt><dd>Appels pris pendant le chantier, demandes de devis écrites</dd></div>
+        <div><dt>Un autre métier</dt><dd><a href="#contact">Décrivez-moi votre besoin</a>, je vous dis ce qui est possible</dd></div>
+      </dl>
+    </div>
   </section>
 
 
   <!-- ============== AGENT VOCAL ============== -->
   <section class="section section--dark" id="agent">
     <div class="section__head">
-      <span class="eyebrow">02 — Démonstration interactive</span>
-      <h2 class="section__title">Agent vocal IA&nbsp;: écoutez votre futur <em>standard téléphonique</em>.</h2>
-      <p class="section__sub">
-        Choisissez un type de commerce, lancez l'agent, et passez une
-        commande comme le ferait un client. La conversation se déroule sous vos yeux.
-      </p>
+      <h2 class="section__title"><span class="nw">Agent vocal IA&nbsp;:</span> <span class="nw">appelez-le</span>, il vous répond</h2>
+      <p class="section__sub">Restaurant, coiffeur ou garage&nbsp;: choisissez, lancez l'appel, parlez comme un client. La conversation s'écrit à l'écran pendant que vous parlez.</p>
     </div>
 
     <div class="agent">
@@ -328,7 +280,7 @@
             <svg viewBox="0 0 320 120" class="wave" aria-hidden="true">
               <g id="waveBars"></g>
             </svg>
-            <div class="agent__shop" id="agentShop">Restaurant — Prise de commande</div>
+            <div class="agent__shop" id="agentShop">Restaurant, prise de commande</div>
             <div class="agent__caption" id="agentCaption">Appuyez sur le bouton pour démarrer l'appel.</div>
           </div>
 
@@ -346,13 +298,8 @@
       </div>
 
       <p class="agent__note">
-        Ceci est une version d'essai pour vous donner un aperçu. Chez vous, l'agent va
-        beaucoup plus loin&nbsp;: il comprend mieux vos clients et connaît votre carte tenue
-        à jour en permanence. Il est doté d'une véritable logique métier pour sécuriser votre
-        activité&nbsp;: il n'hallucine aucune information et bloque les demandes impossibles.
-        C'est grâce à cette fiabilité qu'il peut ensuite envoyer sereinement chaque commande
-        ou réservation directement sur votre tablette de commande (votre caisse), connectée par API.
-        <a href="/agent-vocal-ia-restaurant/" class="more-link">Tout savoir sur l'agent vocal IA pour restaurant →</a>
+        Cette version d'essai donne un aperçu. Chez vous, l'agent connaît vos prestations, vos prix et vos horaires à jour, puis envoie la commande ou le rendez-vous à votre équipe, dans votre caisse ou votre agenda quand ils le permettent.
+        <a href="/agent-vocal-ia-restaurant/" class="more-link">Tout savoir sur l'agent vocal IA pour restaurant</a>
       </p>
     </div>
   </section>
@@ -360,12 +307,8 @@
   <!-- ============== COMMANDE WHATSAPP ============== -->
   <section class="section" id="whatsapp">
     <div class="section__head">
-      <span class="eyebrow">03 — Démonstration WhatsApp</span>
-      <h2 class="section__title">Commande WhatsApp&nbsp;: vos clients commandent <em>en un message</em>.</h2>
-      <p class="section__sub">
-        Un assistant répond immédiatement, présente la carte, prend la commande et la transmet en cuisine,
-        sans appel ni attente. Testez-le avec notre restaurant de démonstration, depuis votre téléphone.
-      </p>
+      <h2 class="section__title">Commande WhatsApp&nbsp;: vos clients écrivent, votre équipe reçoit</h2>
+      <p class="section__sub">L'assistant présente la carte ou le catalogue, note la commande, annonce le total et la transmet. Voici l'exemple d'un restaurant&nbsp;: essayez-le depuis votre téléphone.</p>
     </div>
 
     <div class="wa">
@@ -391,8 +334,8 @@
 
         <p class="wa__note">
           Restaurant de démonstration&nbsp;: les commandes ne sont ni préparées ni facturées.
-          Chez vous, l'assistant connaît votre carte, vos horaires et vos zones de livraison, et envoie chaque commande sur votre tablette de commande (votre caisse), connectée par API.
-          <a href="/commande-whatsapp-restaurant/" class="more-link">Tout savoir sur la commande WhatsApp →</a>
+          Chez vous, l'assistant connaît votre carte, vos horaires et vos zones de livraison, et envoie chaque commande sur votre tablette, ou dans votre caisse quand elle le permet.
+          <a href="/commande-whatsapp-restaurant/" class="more-link">Tout savoir sur la commande WhatsApp</a>
         </p>
       </div>
 
@@ -403,7 +346,7 @@
         </div>
         <div class="wa__chat">
           <p class="msg msg--me">Bonjour, je voudrais commander</p>
-          <p class="msg">Bonjour et bienvenue&nbsp;! Dites-moi ce qui vous ferait plaisir, ou choisissez directement sur la carte.<span class="msg__btn">Voir la carte</span></p>
+          <p class="msg">Bonjour et bienvenue. Dites-moi ce qui vous ferait plaisir, ou choisissez directement sur la carte.<span class="msg__btn">Voir la carte</span></p>
           <p class="msg msg--me">Un menu burger avec un coca, en livraison</p>
           <p class="msg">C'est noté. <b>1× Menu Burger</b> (Coca)&nbsp;: 10,50&nbsp;€<br>Livraison&nbsp;: 2,50&nbsp;€ · <b>Total 13,00&nbsp;€</b><br>Je valide&nbsp;?<span class="msg__btns"><span>Valider</span><span>Modifier</span><span>Annuler</span></span></p>
           <p class="msg msg--me">Valider</p>
@@ -416,24 +359,18 @@
   <!-- ============== WEB MÉTIER ============== -->
   <section class="section section--wide" id="metier">
     <div class="section__head">
-      <span class="eyebrow">04 — Site de commande en ligne</span>
-      <h2 class="section__title">Votre propre site de commande, <em>sans commission</em>.</h2>
-      <p class="section__sub">
-        Une vraie démo cliquable : choisissez des plats, remplissez le panier.
-        Chez vous, la commande arrive directement sur votre tablette de commande, comme celles de WhatsApp et du téléphone.
-        <a href="/creation-site-web/" class="more-link">Tout savoir sur la création de site web →</a>
-      </p>
+      <h2 class="section__title">Un site à votre nom, où vos clients commandent</h2>
+      <p class="section__sub">Voici l'exemple d'un restaurant, à essayer&nbsp;: remplissez le panier. Le même principe sert à une boutique ou à une prise de rendez-vous, et je crée aussi des sites vitrines. <a href="/creation-site-web/" class="more-link">Tout savoir sur la création de site web</a></p>
     </div>
 
     <div class="demo">
       <div class="demo__intro">
-        <span class="eyebrow eyebrow--small">Site e-commerce</span>
-        <h3>Un site de commande en ligne au design soigné, intégré à votre cuisine.</h3>
-        <p>Le client choisit ses plats, ajoute au panier et règle en ligne. La commande arrive directement sur votre tablette de commande. Pas d'intermédiaire, pas de commission.</p>
+        <h3>Le client commande chez vous, pas sur une plateforme</h3>
+        <p>Il choisit ses plats, règle en ligne, et la commande s'affiche en cuisine. Vous gardez le contact avec vos clients.</p>
         <ul class="demo__bullets">
-          <li>Catalogue géré depuis un back-office simple</li>
-          <li>Click <span class="amp">&amp;</span> collect ou livraison à domicile</li>
-          <li>Ruptures de stock gérées depuis votre tablette de commande</li>
+          <li>Vous modifiez la carte et les prix vous-même</li>
+          <li>Retrait sur place ou livraison</li>
+          <li>Un plat épuisé se retire en un geste</li>
         </ul>
       </div>
 
@@ -502,8 +439,7 @@
   <!-- ============== TARIFS ============== -->
   <section class="section section--wide" id="tarifs">
     <div class="section__head">
-      <span class="eyebrow">05 — Tarifs</span>
-      <h2 class="section__title">Des prix clairs, <em>service par service</em>.</h2>
+      <h2 class="section__title">Tarifs, service par service</h2>
       <p class="section__sub">Un abonnement mensuel tout compris&nbsp;: hébergement, mises à jour et dépannage. Les commandes arrivent directement dans votre caisse quand elle le permet. Prix HT.</p>
     </div>
 
@@ -542,7 +478,7 @@
         <article class="pricing__card pricing__card--featured">
           <header class="pricing__card-head">
             <h3 class="pricing__name">Pack WhatsApp + vocal</h3>
-            <p class="pricing__target">Plus aucune commande manquée, ni au téléphone ni par message.</p>
+            <p class="pricing__target">Le téléphone et les messages, ensemble.</p>
             <p class="pricing__from"><strong>199&nbsp;€/mois</strong> au lieu de 258&nbsp;€</p>
           </header>
           <ul class="pricing__list">
@@ -584,12 +520,8 @@
   <!-- ============== FAQ ============== -->
   <section class="section" id="faq">
     <div class="section__head">
-      <span class="eyebrow">07 — Questions fréquentes</span>
-      <h2 class="section__title">Vous vous posez sûrement <em>ces questions</em>.</h2>
-      <p class="section__sub">
-        Les réponses aux interrogations les plus courantes. Une autre question&nbsp;?
-        Écrivez-moi, je réponds sous 24&nbsp;h.
-      </p>
+      <h2 class="section__title">Questions fréquentes</h2>
+      <p class="section__sub">Une autre question&nbsp;? Écrivez-moi, je réponds sous 24&nbsp;h.</p>
     </div>
 
     <div class="faq">
@@ -605,12 +537,12 @@
 
       <details class="faq__item">
         <summary class="faq__q">Suis-je propriétaire de ce qui est créé et de mes données&nbsp;? <span class="faq__icon" aria-hidden="true"></span></summary>
-        <p class="faq__a">Oui, totalement. Ce qui est créé pour vous vous appartient, ainsi que <strong>toutes vos données</strong> (clients, commandes, stock). Vous pouvez les récupérer ou changer de prestataire quand vous voulez&nbsp;: aucun verrouillage, aucun abonnement caché.</p>
+        <p class="faq__a">Oui, totalement. Ce qui est créé pour vous vous appartient, ainsi que <strong>toutes vos données</strong> (clients, commandes, stock). Vous pouvez les récupérer ou changer de prestataire quand vous voulez.</p>
       </details>
 
       <details class="faq__item">
         <summary class="faq__q">Faut-il être à l'aise avec l'informatique&nbsp;? <span class="faq__icon" aria-hidden="true"></span></summary>
-        <p class="faq__a">Non, aucune compétence technique requise. Les interfaces sont <strong>en français et volontairement simples</strong>. À la livraison, je vous <strong>forme à la prise en main</strong> (en visio ou sur place) et je laisse un mode d'emploi clair. Vous et votre équipe êtes autonomes en quelques minutes.</p>
+        <p class="faq__a">Non, aucune compétence technique requise. Les interfaces sont <strong>en français et volontairement simples</strong>. À la livraison, je vous <strong>forme à la prise en main</strong> (en visio ou sur place) et je laisse un mode d'emploi clair. Vous pouvez me rappeler si une question revient.</p>
       </details>
 
       <details class="faq__item">
@@ -630,7 +562,7 @@
     </div>
 
     <p class="faq__more">
-      Une question qui n'est pas ici&nbsp;? <a href="#contact">Posez-la moi directement</a>.
+      Une question qui n'est pas ici&nbsp;? <a href="#contact">Posez-la-moi directement</a>.
     </p>
   </section>
 
@@ -638,16 +570,14 @@
   <section class="section section--dark" id="contact">
     <div class="contact">
       <div class="contact__intro">
-        <span class="eyebrow">08 — Échanger</span>
-        <h2 class="section__title">Besoin d'un devis personnalisé&nbsp;?</h2>
+        <h2 class="section__title">Demander un devis</h2>
         <p>
-          Décrivez-moi  votre commerce et ce qui vous prend du temps.
-          Je reviens vers vous sous 24 h avec un premier diagnostic — gratuit, sans engagement.
+          Décrivez votre activité et ce qui vous prend du temps, même si ce n'est pas dans la liste. Je vous réponds sous 24&nbsp;h avec un premier avis, gratuit et sans engagement.
         </p>
         <ul class="contact__channels">
           <li><span>Email</span><a href="mailto:contact@zmsolutions.fr">contact@zmsolutions.fr</a></li>
           <li><span>Téléphone</span><a href="tel:+33771032375">07 71 03 23 75</a></li>
-          <li><span>Zone</span><span>Partout en France — basé à Blois</span></li>
+          <li><span>Zone</span><span>Partout en France, basé à Blois</span></li>
         </ul>
       </div>
 
@@ -660,7 +590,7 @@
         </div>
         <div class="field">
           <label for="f-shop">Commerce</label>
-          <input id="f-shop" name="shop" type="text" placeholder="ex : Boulangerie, restaurant…" />
+          <input id="f-shop" name="shop" type="text" placeholder="Garage, salon, restaurant" />
         </div>
         <div class="field">
           <label for="f-email">Email</label>
@@ -690,7 +620,7 @@
         <picture><source srcset="/img/logo.webp" type="image/webp" /><img src="/img/logo.png" alt="" width="102" height="56" loading="lazy" /></picture>
         <div>
           <strong>ZM Solutions</strong>
-          <span>Zouadi Mouad — Ingénieur Logiciel et Intelligence Artificielle</span>
+          <span>Mouad Zouadi, ingénieur logiciel et IA</span>
         </div>
       </div>
       <nav class="footer__nav" aria-label="Pied de page">
@@ -702,10 +632,10 @@
       </nav>
     </div>
     <div class="footer__bottom">
-      <small>© <span id="year"></span> ZM Solutions — Tous droits réservés.</small>
+      <small>© <span id="year"></span> ZM Solutions, tous droits réservés</small>
     </div>
   </footer>
 
-  <script type="module" src="/scripts/main.js?v=4bb6c403de"></script>
+  <script type="module" src="/scripts/main.js?v=18d744ed2d"></script>
 </body>
 </html>
