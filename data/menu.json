@@ -2,8 +2,8 @@
   {
     "id": "smash",
     "cat": "burger",
-    "name": "Smash Classic",
-    "desc": "Double steak smashé, cheddar fondu, oignons grillés, sauce maison, pain brioché toasté.",
+    "name": "Smash Classic double",
+    "desc": "Deux steaks smashés, cheddar fondu, oignons grillés, sauce Signature, pain brioché toasté.",
     "price": 9.5,
     "img": "/img/menu/smash.webp",
     "tag": "Best-seller"
@@ -11,8 +11,8 @@
   {
     "id": "bacon",
     "cat": "burger",
-    "name": "Bacon BBQ",
-    "desc": "Steak haché 150 g, bacon croustillant, cheddar, sauce BBQ fumée, oignons frits.",
+    "name": "Bacon BBQ double",
+    "desc": "Deux steaks smashés, bacon croustillant, cheddar, oignons frits, sauce barbecue fumée.",
     "price": 10.5,
     "img": "/img/menu/bacon.webp"
   },
@@ -27,16 +27,16 @@
   {
     "id": "tacos",
     "cat": "tacos",
-    "name": "Tacos Poulet",
-    "desc": "Galette de blé, poulet épicé, cheddar fondu, frites, sauce blanche, taille M.",
+    "name": "Tacos poulet",
+    "desc": "Trois tortillas, poulet épicé, tomate, oignon, coriandre, citron vert.",
     "price": 8.5,
     "img": "/img/menu/tacos.webp"
   },
   {
     "id": "tacos-mixte",
     "cat": "tacos",
-    "name": "Tacos Mixte",
-    "desc": "2 viandes au choix (poulet, kebab, merguez), cheddar fondu, frites, sauce algérienne.",
+    "name": "Tacos mixte",
+    "desc": "Quatre tortillas, 2 garnitures au choix, oignon, coriandre, citron vert.",
     "price": 10.5,
     "img": "/img/menu/tacos-mixte.webp",
     "tag": "Best-seller"
@@ -50,26 +50,18 @@
     "img": "/img/menu/frites.webp"
   },
   {
-    "id": "potatoes",
-    "cat": "accomp",
-    "name": "Potatoes épicées",
-    "desc": "Quartiers de pomme de terre, paprika fumé, sauce cheddar.",
-    "price": 4.0,
-    "img": "/img/menu/potatoes.webp"
-  },
-  {
     "id": "nuggets",
     "cat": "accomp",
-    "name": "Nuggets x6",
-    "desc": "Six nuggets de poulet panés, sauce barbecue ou curry au choix.",
+    "name": "6 nuggets",
+    "desc": "Six nuggets de poulet panés maison.",
     "price": 5.0,
     "img": "/img/menu/nuggets.webp"
   },
   {
     "id": "onion",
     "cat": "accomp",
-    "name": "Onion Rings",
-    "desc": "Anneaux d'oignon panés croustillants, sauce maison.",
+    "name": "Onion rings",
+    "desc": "Beignets d’oignon croustillants.",
     "price": 4.5,
     "img": "/img/menu/onion.webp"
   },
@@ -77,7 +69,7 @@
     "id": "cookie",
     "cat": "dessert",
     "name": "Cookie chocolat",
-    "desc": "Cookie maison tiède, pépites de chocolat noir, cœur fondant.",
+    "desc": "Cookie moelleux aux pépites de chocolat, cuit sur place.",
     "price": 3.5,
     "img": "/img/menu/cookie.webp"
   },
@@ -85,15 +77,15 @@
     "id": "brownie",
     "cat": "dessert",
     "name": "Brownie",
-    "desc": "Brownie chocolat noix, servi tiède, glace vanille en option.",
+    "desc": "Brownie fondant au chocolat noir.",
     "price": 4.0,
     "img": "/img/menu/brownie.webp"
   },
   {
     "id": "milkshake",
-    "cat": "boisson",
+    "cat": "dessert",
     "name": "Milkshake vanille",
-    "desc": "Glace vanille, lait entier, chantilly maison, 40 cl.",
+    "desc": "Glace artisanale mixée au lait, chantilly. 40 cl.",
     "price": 5.0,
     "img": "/img/menu/milkshake.webp"
   },
@@ -109,7 +101,7 @@
     "id": "limonade",
     "cat": "boisson",
     "name": "Limonade artisanale",
-    "desc": "Limonade au citron de Menton, infusion menthe fraîche, 33 cl.",
+    "desc": "Citron pressé, menthe, 40 cl.",
     "price": 4.0,
     "img": "/img/menu/limonade.webp"
   }
