@@ -37,6 +37,12 @@ fonts/                        police hébergée (Inter ; les appareils Apple uti
 
 ## Mettre en ligne (Infomaniak)
 
+**Au quotidien** : après le push, `curl -s -X POST https://zmsolutions.fr/api/mise-a-jour.php`. La page installe la dernière version
+de `feature/demos-whatsapp`, et rien d'autre : tout push sur cette branche peut donc être mis en ligne. Sauvegarde dans
+`~/zm-site-backups/<date>-auto/` (fichiers remplacés seulement), retour automatique si une copie échoue.
+
+**Première installation, ou secours** :
+
 1. Envoyer tout le dépôt à la racine du site, **sauf** `.git/`, `pages/`, `tools/`, `.claude/` : `bash ~/deploy-site.sh ~/sites/zmsolutions.fr`
    (script `tools/deploy-infomaniak.sh`).
    Les fichiers `.htaccess` (racine et `api/`) doivent être envoyés : ils activent la compression, le cache, la page 404

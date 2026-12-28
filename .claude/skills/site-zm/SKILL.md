@@ -23,9 +23,10 @@ Répondre en français simple. Site statique (HTML, CSS, JS) hébergé chez Info
 3. `python3 tools/build.py` (Windows : `python`). Obligatoire après chaque modification.
 4. Vérifier dans un navigateur, sur ordinateur et en 390 px de large : pas d'erreur console, pas de débordement. Local : `python3 -m http.server 5500`.
 5. Montrer le résultat à Mouad, puis commit et push après son accord.
-6. Mise en ligne : **Mouad la lance lui-même** dans la console SSH du site (pas celle de n8n) :
-   `bash ~/deploy-site.sh ~/sites/zmsolutions.fr`
-7. Après son feu vert, comparer le site en ligne au dépôt et tester la page modifiée.
+6. Mise en ligne, seulement après l'accord de Mouad sur le résultat montré (le push publie) :
+   `curl -s -X POST https://zmsolutions.fr/api/mise-a-jour.php` installe la dernière version de la branche et répond `{"ok":true,"version":…}`.
+   Si la page répond une erreur, secours dans la console SSH du site (pas celle de n8n), lancée par Mouad : `bash ~/deploy-site.sh ~/sites/zmsolutions.fr`
+7. Comparer le site en ligne au dépôt et tester la page modifiée.
 
 Retour arrière : `rsync -a "$(ls -d ~/zm-site-backups/* | tail -1)/" ~/sites/zmsolutions.fr/`
 
